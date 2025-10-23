@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>練習問題 (30問) | 電気通信事業法 学習サイト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* 解答解説の表示/非表示のためのスタイル */
+        .explanation {
+            display: none;
+        }
+        .explanation.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">練習問題 (30問)</h1>
+            <a href="index.html" class="text-blue-600 hover:text-blue-800 transition-colors">&larr; トップページに戻る</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-6 max-w-4xl">
+        <div id="practice-container" class="space-y-6">
+            <!-- 問題はここに動的に挿入されます -->
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-gray-500">
+        <a href="index.html" class="text-blue-600 hover:text-blue-800 transition-colors">&larr; トップページに戻る</a>
+    </footer>
+
+    <script>
+        // 練習問題データ（30問）
+        const practiceData = {
+          "questions": [
+            {
+              "questionNumber": 1,
+              "question": "電気通信事業法 第2条第1号に規定する「電気通信」の定義として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "有線、無線その他の電磁的方式により、音声を送り、又は受けることをいう。",
+                  "rationale": "「音声」だけでなく、「符号、音響又は影像」が対象です。また、「送り、伝え、又は受ける」が正しい動作の定義です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "有線、無線その他の電磁的方式により、符号、音響又は影像を送り、伝え、又は受けることをいう。",
+                  "rationale": "法第2条第1号の条文通りの正しい定義です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "有線の電磁的方式により、符号、音響又は影像を伝えることをいう。",
+                  "rationale": "「有線」だけでなく「無線その他の電磁的方式」も含まれます。また、「伝える」だけでなく「送り、又は受ける」も含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "無線その他の電磁的方式により、デジタルデータを伝送することをいう。",
+                  "rationale": "「無線」に限定されません。「デジタルデータ（符号）」だけでなく「音響又は影像」も含まれます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の1〜4ページで解説されている「電気通信」の正しい定義を思い出してください。対象となる情報と動作がポイントです。"
+            },
+            {
+              "questionNumber": 2,
+              "question": "次の文章の[ ]に当てはまる語句の組み合わせとして、正しいものはどれか。\n「電気通信とは、有線、無線その他の電磁的方式により、[ ア ]、[ イ ]又は影像を送り、伝え、又は受けることをいう。」",
+              "answerOptions": [
+                {
+                  "text": "ア：データ、イ：音声",
+                  "rationale": "法律用語ではありません。「符号」がデジタルデータ、「音響」が音声に相当します。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：信号、イ：電波",
+                  "rationale": "「電波」は電磁的方式の一例ですが、伝達される情報そのものを指す用語としては「音響」が適切です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：符号、イ：音響",
+                  "rationale": "法第2条第1号で定められた正しい用語です。符号はデータ、音響は音声を指します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "ア：影像、イ：符号",
+                  "rationale": "「影像」はすでに条文中に含まれています。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第2条第1号では、電気通信で扱われる情報を3つの種類に分類しています。"
+            },
+            {
+              "questionNumber": 3,
+              "question": "電気通信事業法で定義される「電気通信」に該当しないものは、次のうちどれか。",
+              "answerOptions": [
+                {
+                  "text": "インターネット回線を通じたEメールの送信",
+                  "rationale": "電磁的方式による「符号」の「送信」に該当します。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "携帯電話による音声通話",
+                  "rationale": "電磁的方式による「音響」の「送信・伝達・受信」に該当します。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "バイク便による書類の配送",
+                  "rationale": "物理的な配送であり、「有線、無線その他の電磁的方式」に該当しません。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "光ファイバーを使ったテレビ会議での映像受信",
+                  "rationale": "電磁的方式による「影像」の「受信」に該当します。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "「電気通信」の定義の根幹である「電磁的方式」に当てはまるかどうかを考えてみましょう。"
+            },
+            {
+              "questionNumber": 4,
+              "question": "「電気通信設備」の定義として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信を行うための機械、器具、線路その他の電気的設備をいう。",
+                  "rationale": "法第2条第2号の条文通りの正しい定義です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "有線電気通信を行うための機械、器具、線路その他の電気的設備をいう。",
+                  "rationale": "資料の5〜7ページにある通り、「有線」に限定しているため誤りです。無線設備も含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "無線電気通信を行うためのアンテナや基地局設備のみをいう。",
+                  "rationale": "「無線」に限定しているため誤りです。有線設備（線路など）も含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者が設置した機械、器具、線路のみをいう。",
+                  "rationale": "利用者が設置する端末（電話機やルーターなど）も、電気通信を行うための設備であれば含まれます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の5〜7ページで解説されている問題です。「有線」や「無線」といった限定的な表現に注意してください。"
+            },
+            {
+              "questionNumber": 5,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信設備とは、電気通信を行うための[ ア ]、器具、線路その他の電気的設備をいう。」",
+              "answerOptions": [
+                {
+                  "text": "機械",
+                  "rationale": "法第2条第2号の条文通りの正しい語句です。交換機やルーターなどがこれに該当します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "ソフトウェア",
+                  "rationale": "ソフトウェアは「電気的設備」そのものではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "通信サービス",
+                  "rationale": "これは「電気通信役務」の説明です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "建物",
+                  "rationale": "通信機器が設置される場所であり、通信を行うための「電気的設備」そのものではありません。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第2条第2号の条文を確認してください。ルーターや交換機などを指す言葉です。"
+            },
+            {
+              "questionNumber": 6,
+              "question": "「電気通信設備」に関する記述として、誤っているものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "光ファイバーケーブルは電気通信設備に含まれる。",
+                  "rationale": "電気通信を行うための「線路」であり、電気通信設備に含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "携帯電話の基地局（アンテナ）は電気通信設備に含まれる。",
+                  "rationale": "無線通信を行うための「機械、器具」であり、電気通信設備に含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "「電気通信設備」とは、有線通信のための設備に限定される。",
+                  "rationale": "法第2条第2号の定義は「電気通信を行うため」であり、有線にも無線にも限定されません。これが誤りです。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "ルーターや交換機は電気通信設備に含まれる。",
+                  "rationale": "電気通信を行うための「機械、器具」であり、電気通信設備に含まれます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の5〜7ページで解説されていた、定義問題の「間違いポイント」を思い出してください。"
+            },
+            {
+              "questionNumber": 7,
+              "question": "「電気通信役務」の定義として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信設備を用いて他人の通信を媒介し、その他電気通信設備を他人の通信の用に供することをいう。",
+                  "rationale": "法第2条第3号の条文通りの正しい定義です。「通信サービス」そのものを指します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信設備を他人の需要に応ずるために提供する事業をいう。",
+                  "rationale": "これは「電気通信事業」の定義（法第2条第4号）です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の行う電気通信役務の提供の業務をいう。",
+                  "rationale": "これは「電気通信業務」の定義（法第2条第6号）です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信を行うための機械、器具、線路その他の電気的設備をいう。",
+                  "rationale": "これは「電気通信設備」の定義（法第2条第2号）です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "「役務」とは「サービス」のことです。資料の2ページや4ページで解説されています。"
+            },
+            {
+              "questionNumber": 8,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信役務とは、電気通信設備を用いて他人の通信を[ ア ]し、その他電気通信設備を他人の通信の用に供することをいう。」",
+              "answerOptions": [
+                {
+                  "text": "検閲",
+                  "rationale": "検閲（内容を調べること）は法第3条で禁止されています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "媒介",
+                  "rationale": "法第2条第3号の条文通りの正しい語句です。「なかだち」することを意味します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "監視",
+                  "rationale": "監視は通信の秘密の侵害（法第4条）にあたる可能性があります。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "確保",
+                  "rationale": "これは「重要通信の確保」（法第8条）などで使われる言葉です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第2条第3号の条文を確認してください。電話の交換やインターネット接続のように、通信の「なかだち」をすることを指します。"
+            },
+            {
+              "questionNumber": 9,
+              "question": "「電気通信事業」の定義として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信役務を他人の需要に応ずるために提供する事業をいう。",
+                  "rationale": "法第2条第4号の条文通りの正しい定義です。「通信サービスを提供するビジネス」のことです。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信設備を用いて他人の通信を媒介することをいう。",
+                  "rationale": "これは「電気通信役務」の定義の一部です。「事業」の説明ではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の行う電気通信役務の提供の業務をいう。",
+                  "rationale": "これは「電気通信業務」の定義（法第2条第6号）です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業を営むことについて、総務大臣の登録を受けた者をいう。",
+                  "rationale": "これは「電気通信事業者」の定義（法第2条第5号）の一部です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "「事業」とは「ビジネス」のことです。資料の2ページで解説されています。"
+            },
+            {
+              "questionNumber": 10,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信事業とは、電気通信役務を他人の[ ア ]に応ずるために提供する事業をいう。」",
+              "answerOptions": [
+                {
+                  "text": "要請",
+                  "rationale": "似ていますが、法律用語としては「需要」が使われます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "利益",
+                  "rationale": "公共の利益のために優先される通信（法第8条）はありますが、定義用語ではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "需要",
+                  "rationale": "法第2条第4号の条文通りの正しい語句です。利用したいというニーズを指します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "秘密",
+                  "rationale": "「秘密」は法第4条で保護される対象です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第2条第4号の条文を確認してください。お金をもらってサービスを提供する、というニュアンスです。"
+            },
+            {
+              "questionNumber": 11,
+              "question": "「電気通信事業者」の定義として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信事業を営むことについて、総務大臣の登録を受けた者及び届出をした者をいう。",
+                  "rationale": "法第2条第5号の条文通りの正しい定義です。NTTや携帯キャリア、プロバイダなどが含まれます。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信事業を営むことについて、経済産業大臣の登録を受けた者をいう。",
+                  "rationale": "管轄する大臣が違います。正しくは「総務大臣」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信役務を他人の需要に応ずるために提供する事業をいう。",
+                  "rationale": "これは「電気通信事業」の定義（法第2条第4号）です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の行う電気通信役務の提供の業務をいう。",
+                  "rationale": "これは「電気通信業務」の定義（法第2条第6号）です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "「事業者」とは、事業を行う「人」や「会社」のことです。資料の5ページや8ページで解説されています。"
+            },
+            {
+              "questionNumber": 12,
+              "question": "次の文章の[ ]に当てはまる語句の組み合わせとして、正しいものはどれか。\n「電気通信事業者とは、電気通信事業を営むことについて、第9条の[ ア ]を受けた者及び第16条第1項の規定による[ イ ]をした者をいう。」",
+              "answerOptions": [
+                {
+                  "text": "ア：許可、イ：申請",
+                  "rationale": "法律用語が異なります。事業規模などに応じて「登録」または「届出」が必要です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：登録、イ：届出",
+                  "rationale": "法第2条第5号の条文通りの正しい語句です。事業規模などに応じて手続きが異なります。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "ア：届出、イ：登録",
+                  "rationale": "「登録」と「届出」が逆です。第9条が「登録」、第16条が「届出」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：申請、イ：認可",
+                  "rationale": "法律用語が異なります。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第2条第5号の条文を確認してください。事業を始めるための2種類の手続きを指します。"
+            },
+            {
+              "questionNumber": 13,
+              "question": "電気通信事業法 第2条第1号で定義される「電気通信」の動作として、誤っているものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "送ること（送信）",
+                  "rationale": "「送り、伝え、又は受けること」と定義されており、含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "伝えること（伝達）",
+                  "rationale": "「送り、伝え、又は受けること」と定義されており、含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "受けること（受信）",
+                  "rationale": "「送り、伝え、又は受けること」と定義されており、含まれます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "記録すること（保存）",
+                  "rationale": "「記録（保存）」は法第2条第1号の定義には含まれていません。",
+                  "isCorrect": true
+                }
+              ],
+              "hint": "資料の2ページ「間違いポイント2」で解説されています。「送り、伝え、又は受けること」の3つの動作が定義されています。"
+            },
+            {
+              "questionNumber": 14,
+              "question": "電気通信事業法 第2条第1号で定義される「電気通信」で伝達される情報として、正しいものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "符号、音響又は影像",
+                  "rationale": "法第2条第1号で定義されている正しい情報の種類です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "音声又は映像",
+                  "rationale": "「音声（音響）」と「映像（影像）」は含まれますが、「符号（データ）」が抜けています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "符号又は音声",
+                  "rationale": "「符号」と「音声（音響）」は含まれますが、「影像（映像）」が抜けています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "音声のみ",
+                  "rationale": "資料の1ページの問題文にある通り、「音声」に限定するのは誤りです。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の2ページ「間違いポイント1」で解説されています。3つの種類が挙げられています。"
+            },
+            {
+              "questionNumber": 15,
+              "question": "「電気通信設備」の範囲に関する記述として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "有線設備（光ファイバーなど）のみを指す。",
+                  "rationale": "「有線」に限定するのは誤りです。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "無線設備（基地局など）のみを指す。",
+                  "rationale": "「無線」に限定するのは誤りです。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "有線設備と無線設備の両方を含む。",
+                  "rationale": "「電気通信（＝有線＋無線）」を行うための設備なので、両方を含みます。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "事業者が所有する設備のみを指し、利用者の端末は含まない。",
+                  "rationale": "利用者の電話機やルーターなども、電気通信を行うための設備であるため含まれます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の6ページ「なぜ②が誤りなのか？」の解説を参照してください。"
+            },
+            {
+              "questionNumber": 16,
+              "question": "電気通信事業法 第3条（検閲の禁止）に関する記述として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信事業者の取扱中に係る通信は、検閲してはならない。",
+                  "rationale": "法第3条の条文通りの正しい記述です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信は、裁判所の許可があれば検閲できる。",
+                  "rationale": "法第3条では例外を規定しておらず、「検閲してはならない」と断定しています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信は、公益のためであれば検閲できる。",
+                  "rationale": "法第3条では例外を規定しておらず、「検閲してはならない」と断定しています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信は、検閲してもよいが、その内容を漏らしてはならない。",
+                  "rationale": "「検閲」そのものが禁止されています。「内容を漏らす」ことは法第4条（秘密の保護）で禁止されています。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の8〜10ページで解説されています。通信内容をチェックする行為そのものについての規定です。"
+            },
+            {
+              "questionNumber": 17,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信事業者の取扱中に係る通信は、[ ア ]してはならない。」",
+              "answerOptions": [
+                {
+                  "text": "秘密に",
+                  "rationale": "「秘密」は法第4条で「保護」される対象です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "検閲",
+                  "rationale": "法第3条の条文通りの正しい語句です。通信内容を調べることを指します。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "媒介",
+                  "rationale": "「媒介」は「電気通信役務」（法第2条第3号）の定義で使われる言葉です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "差別",
+                  "rationale": "「差別」は法第6条（利用の公平）で禁止されている行為です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第3条の条文を確認してください。国や会社が通信内容をチェックすることを禁止する規定です。"
+            },
+            {
+              "questionNumber": 18,
+              "question": "電気通信事業法 第4条（秘密の保護）に関する記述として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信事業者の取扱中に係る通信の秘密は、侵してはならない。",
+                  "rationale": "法第4条第1項の条文通りの正しい記述です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信の秘密は、在職中のみ守ればよい。",
+                  "rationale": "法第4条第2項により、「その職を退いた後においても、同様とする」と定められています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信の秘密は、検閲してよいが、漏らしてはならない。",
+                  "rationale": "法第3条により「検閲」そのものが禁止されています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者の取扱中に係る通信の秘密は、総務大臣の許可があれば他人に漏らしてもよい。",
+                  "rationale": "法第4条ではそのような例外は規定されていません。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の8〜10ページで解説されています。通信内容の「秘密」を守ることについての規定です。"
+            },
+            {
+              "questionNumber": 19,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信事業者の取扱中に係る通信の[ ア ]は、侵してはならない。」",
+              "answerOptions": [
+                {
+                  "text": "検閲",
+                  "rationale": "「検閲」は法第3条で禁止される「行為」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "公平",
+                  "rationale": "「公平」は法第6条（利用の公平）で求められる「取扱い」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "秘密",
+                  "rationale": "法第4条の条文通りの正しい語句です。通信内容や通信の存在そのものが含まれます。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "確保",
+                  "rationale": "「確保」は法第8条（重要通信の確保）で求められる「行為」です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "法第4条の条文を確認してください。通信内容を盗み見たり、漏らしたりしてはいけないという規定です。"
+            },
+            {
+              "questionNumber": 20,
+              "question": "電気通信事業法 第4条第2項（秘密の保護）によれば、電気通信事業に従事する者が通信の秘密を守るべき期間はいつまでか。",
+              "answerOptions": [
+                {
+                  "text": "在職中のみ",
+                  "rationale": "在職中はもちろんですが、それだけではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "在職中及び退職後1年間",
+                  "rationale": "期間は限定されていません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "在職中及びその職を退いた後も",
+                  "rationale": "法第4条第2項に「その職を退いた後においても、同様とする。」と定められています。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "退職後は守秘義務を負わない",
+                  "rationale": "退職後も守秘義務を負うと定められています。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の10ページ、法第4条第2項の条文を確認してください。"
+            },
+            {
+              "questionNumber": 21,
+              "question": "電気通信事業法 第6条（利用の公平）に関する記述として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信事業者は、電気通信役務の提供について、不当な差別的取扱いをしてはならない。",
+                  "rationale": "法第6条の条文通りの正しい記述です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "電気通信事業者は、すべての利用者に完全に同一の料金でサービスを提供しなければならない。",
+                  "rationale": "「不当な」差別的取扱いが禁止されています。利用プランの違いなど、合理的な理由に基づく料金差は許容されます。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者は、通信の秘密を守るためであれば、差別的取扱いをしてもよい。",
+                  "rationale": "秘密の保護（法第4条）と利用の公平（法第6条）は両方守るべき義務であり、一方が他方の例外とはなりません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業者は、検閲をしない限り、どのような差別的取扱いをしてもよい。",
+                  "rationale": "検閲の禁止（法第3条）と利用の公平（法第6条）は別の義務です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の9ページ「利用の公平(第6条)」の解説を参照してください。"
+            },
+            {
+              "questionNumber": 22,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信事業者は、電気通信役務の提供について、不当な[ ア ]的取扱いをしてはならない。」",
+              "answerOptions": [
+                {
+                  "text": "優先",
+                  "rationale": "「優先」的な取扱いは、法第8条（重要通信の確保）で逆に義務付けられる場合があります。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "秘密",
+                  "rationale": "「秘密」は法第4条で保護される対象です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "検閲",
+                  "rationale": "「検閲」は法第3条で禁止される行為です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "差別",
+                  "rationale": "法第6条の条文通りの正しい語句です。「この人だけ高くする」といった不公平な扱いを指します。",
+                  "isCorrect": true
+                }
+              ],
+              "hint": "法第6条の条文を確認してください。利用者を不公平に扱うことを禁止する規定です。"
+            },
+            {
+              "questionNumber": 23,
+              "question": "電気通信事業を営もうとする者が、登録（第9条）または届出（第16条）を行わなければならない相手先として、正しいものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "経済産業大臣",
+                  "rationale": "資料の8ページにある通り、これは誤りです。電気通信事業の管轄は総務省です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "総務大臣",
+                  "rationale": "法第9条、第16条に規定されている通り、電気通信事業を管轄する「総務大臣」が正しい相手先です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "内閣総理大臣",
+                  "rationale": "電気通信事業の管轄は総務省です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "法務大臣",
+                  "rationale": "電気通信事業の管轄は総務省です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の8ページの問題文（選択肢④）とその解説（9ページ）を思い出してください。"
+            },
+            {
+              "questionNumber": 24,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「電気通信事業を営もうとする者は、[ ア ]の登録を受けなければならない。」",
+              "answerOptions": [
+                {
+                  "text": "経済産業大臣",
+                  "rationale": "電気通信事業の管轄は「総務大臣」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "各都道府県知事",
+                  "rationale": "法律に基づく登録先は「総務大臣」です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "総務大臣",
+                  "rationale": "法第9条に定められている通り、管轄する「総務大臣」が正しいです。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "公正取引委員会",
+                  "rationale": "公正な取引に関する機関ですが、事業の登録先ではありません。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の9ページ「なぜ④が誤りなのか？」の解説を参照してください。"
+            },
+            {
+              "questionNumber": 25,
+              "question": "電気通信事業の参入に関する記述として、誤っているものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "電気通信事業を営もうとする者は、総務大臣の登録を受けなければならない。",
+                  "rationale": "法第9条の規定です。ただし、小規模な場合などの例外（届出）もあります。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業の管轄省庁は、総務省である。",
+                  "rationale": "登録・届出先が総務大臣であることから、管轄は総務省です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "事業の規模によっては、登録ではなく届出（第16条）でよい場合がある。",
+                  "rationale": "法第9条ただし書きや、法第16条にその旨が規定されています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電気通信事業を営もうとする者は、経済産業大臣の登録を受けなければならない。",
+                  "rationale": "資料の8ページの問題文にある通り、これは典型的な「引っかけ」の誤りです。正しくは「総務大臣」です。",
+                  "isCorrect": true
+                }
+              ],
+              "hint": "資料の8〜10ページで解説されている、事業参入の手続きに関する問題です。"
+            },
+            {
+              "questionNumber": 26,
+              "question": "電気通信事業法 第8条（重要通信の確保）に関する記述として、最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "天災等の非常事態には、災害の予防若しくは救援等のための通信を優先的に取り扱わなければならない。",
+                  "rationale": "法第8条の条文の趣旨に沿った正しい記述です。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "天災等の非常事態には、すべての通信を平等に取り扱わなければならない。",
+                  "rationale": "法第8条は、まさにその例外として「重要通信」を「優先的に取り扱う」ことを定めています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "天災等の非常事態には、企業の機密情報の保全のための通信を優先しなければならない。",
+                  "rationale": "「機密情報の保全」は、法第8条で定める優先対象ではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "天災等の非常事態には、避難所の設置に関する通信のみを優先しなければならない。",
+                  "rationale": "「避難所の設置」は「災害の救援」の一部ですが、これに限定されません。「秩序の維持」なども含まれます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の11〜13ページで解説されています。大災害時にどの通信を優先するかという規定です。"
+            },
+            {
+              "questionNumber": 27,
+              "question": "次の文章の[ ]に当てはまる語句の組み合わせとして、正しいものはどれか。\n「...天災、事変その他の非常事態が発生し...[ ア ]、交通、通信若しくは電力の供給の確保又は[ イ ]のために必要な...通信を優先的に取り扱わなければならない。」",
+              "answerOptions": [
+                {
+                  "text": "ア：機密情報の保全、イ：秩序の維持",
+                  "rationale": "「機密情報の保全」は優先対象に含まれません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：災害の予防若しくは救援、イ：秩序の維持",
+                  "rationale": "法第8条で定められた正しい語句の組み合わせです。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "ア：災害の予防若しくは救援、イ：避難所の設置",
+                  "rationale": "「避難所の設置」は「災害の救援」の一部であり、「秩序の維持」と並列ではありません。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "ア：機密情報の保全、イ：避難所の設置",
+                  "rationale": "「機密情報の保全」「避難所の設置」いずれも、この条文の穴埋めとしては不適切です。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の11ページの問題文と、12ページの解説を確認してください。"
+            },
+            {
+              "questionNumber": 28,
+              "question": "電気通信事業法 第8条で定められた「重要通信」として、優先的に取り扱われるべきものに該当しないのはどれか。",
+              "answerOptions": [
+                {
+                  "text": "災害の予防若しくは救援のために必要な通信",
+                  "rationale": "法第8条で定められた優先対象です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "電力の供給の確保のために必要な通信",
+                  "rationale": "法第8条で定められた優先対象です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "秩序の維持のために必要な通信",
+                  "rationale": "法第8条で定められた優先対象です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "企業の経済活動（新商品の企画など）のために必要な通信",
+                  "rationale": "これは公共の利益のための緊急通信とはみなされず、優先対象ではありません。",
+                  "isCorrect": true
+                }
+              ],
+              "hint": "資料の12ページに、優先される「重要通信」の3つの分類が記載されています。"
+            },
+            {
+              "questionNumber": 29,
+              "question": "資料12ページで解説されている、災害時などに回線がパンク状態になることを指す用語は何か。",
+              "answerOptions": [
+                {
+                  "text": "輻輳（ふくそう）",
+                  "rationale": "資料12ページで「回線がパンク状態 (輻輳: ふくそうと言います)」と解説されています。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "媒介（ばいかい）",
+                  "rationale": "これは「電気通信役務」の定義で使われる、通信のなかだちを意味する言葉です。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "検閲（けんえつ）",
+                  "rationale": "これは通信内容を調べることで、法第3条で禁止されています。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "遮断（しゃだん）",
+                  "rationale": "通信が途切れることを指しますが、パンク状態そのものを指す法律用語ではありません。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の12ページ「なぜ③が正しいのか？」の解説文の冒頭に記載されています。"
+            },
+            {
+              "questionNumber": 30,
+              "question": "法第8条でいう「秩序の維持」のために必要な通信とは、どのような活動を想定しているか。資料の説明として最も適切なものはどれか。",
+              "answerOptions": [
+                {
+                  "text": "企業間の取引の秩序を維持するための通信",
+                  "rationale": "経済活動の秩序ではなく、社会の安全や平穏を指します。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "インフラ復旧作業の順番を維持するための通信",
+                  "rationale": "インフラ復旧は「交通、通信若しくは電力の供給の確保」に該当します。",
+                  "isCorrect": false
+                },
+                {
+                  "text": "警察や自衛隊が治安維持や救助活動のために行う連絡",
+                  "rationale": "資料12ページで「警察や自衛隊が治安維持や救助活動のために行う連絡など」と解説されています。",
+                  "isCorrect": true
+                },
+                {
+                  "text": "避難所での配給の秩序を維持するための通信",
+                  "rationale": "これは「災害の救援」活動に分類されます。",
+                  "isCorrect": false
+                }
+              ],
+              "hint": "資料の12ページ「3. 秩序の維持」の(例)や、13ページの解説文を確認してください。"
+            }
+          ]
+        };
+
+        // ページ読み込み時に関数を実行
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('practice-container');
+            if (!container) return;
+
+            const questions = practiceData.questions;
+            
+            questions.forEach((q, index) => {
+                // 問題カードのコンテナ
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-lg shadow-md';
+                
+                // 問題番号と問題文
+                const questionText = document.createElement('p');
+                questionText.className = 'text-lg font-semibold text-gray-800 mb-4';
+                questionText.innerHTML = `<strong>問 ${index + 1}:</strong> ${q.question.replace(/\n/g, '<br>')}`; // 改行を<br>に変換
+                card.appendChild(questionText);
+
+                // 選択肢（4択）
+                const optionsList = document.createElement('div');
+                optionsList.className = 'space-y-2 mb-4';
+                
+                let correctAnswerText = '';
+                let correctRationale = '';
+
+                q.answerOptions.forEach((opt, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'block p-3 rounded-md border border-gray-200 cursor-pointer hover:bg-gray-50';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question-${index}`;
+                    input.className = 'mr-3';
+                    input.disabled = true; // 練習問題なので選択はさせない
+
+                    if (opt.isCorrect) {
+                        correctAnswerText = opt.text;
+                        correctRationale = opt.rationale;
+                    }
+                    
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(opt.text));
+                    optionsList.appendChild(label);
+                });
+                card.appendChild(optionsList);
+
+                // 解答・解説のトグルボタン
+                const toggleButton = document.createElement('button');
+                toggleButton.className = 'text-sm text-blue-600 hover:text-blue-800 transition-colors';
+                toggleButton.textContent = '解答・解説を表示';
+                card.appendChild(toggleButton);
+
+                // 解答・解説エリア
+                const explanationBox = document.createElement('div');
+                explanationBox.className = 'explanation mt-4 p-4 bg-blue-50 border border-blue-200 rounded-md';
+                
+                const answerTitle = document.createElement('h4');
+                answerTitle.className = 'font-bold text-blue-800';
+                answerTitle.textContent = '解答';
+                explanationBox.appendChild(answerTitle);
+                
+                const answerTextP = document.createElement('p');
+                answerTextP.className = 'mb-3';
+                answerTextP.textContent = correctAnswerText;
+                explanationBox.appendChild(answerTextP);
+
+                const rationaleTitle = document.createElement('h4');
+                rationaleTitle.className = 'font-bold text-blue-800';
+                rationaleTitle.textContent = '解説';
+                explanationBox.appendChild(rationaleTitle);
+                
+                const rationaleTextP = document.createElement('p');
+                rationaleTextP.textContent = correctRationale;
+                explanationBox.appendChild(rationaleTextP);
+                
+                card.appendChild(explanationBox);
+
+                // トグル機能の実装
+                toggleButton.addEventListener('click', () => {
+                    explanationBox.classList.toggle('visible');
+                    if (explanationBox.classList.contains('visible')) {
+                        toggleButton.textContent = '解答・解説を隠す';
+                    } else {
+                        toggleButton.textContent = '解答・解説を表示';
+                    }
+                });
+
+                container.appendChild(card);
+            });
+        });
+
+    </script>
+</body>
+</html>
+

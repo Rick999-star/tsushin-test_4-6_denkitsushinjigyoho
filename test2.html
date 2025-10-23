@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実力テスト 第2回 | 電気通信事業法 学習サイト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* 採点結果表示用のスタイル */
+        .result-correct {
+            border-color: #28a745; /* 緑 */
+        }
+        .result-incorrect {
+            border-color: #dc3545; /* 赤 */
+        }
+        .correct-answer-display {
+            display: none; /* 初期状態では非表示 */
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            background-color: #f0f9ff; /* bg-blue-50 */
+            border: 1px solid #bae6fd; /* border-blue-200 */
+            color: #0c4a6e; /* text-blue-800 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-purple-600">実力テスト 第2回 (20問)</h1>
+            <a href="index.html" class="text-blue-600 hover:text-blue-800 transition-colors">&larr; トップページに戻る</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-6 max-w-4xl">
+        
+        <!-- スコア表示エリア -->
+        <div id="score-container" class="hidden mb-6 p-6 bg-white rounded-lg shadow-md text-center">
+            <h2 id="score-text" class="text-3xl font-bold text-gray-800"></h2>
+        </div>
+
+        <div id="test-container" class="space-y-6">
+            <!-- 問題はここに動的に挿入されます -->
+        </div>
+
+        <!-- 採点ボタン -->
+        <div class="mt-8 text-center">
+            <button id="grade-button" class="bg-purple-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-purple-700 transition-colors text-lg">
+                採点する
+            </button>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-gray-500">
+        <a href="index.html" class="text-blue-600 hover:text-blue-800 transition-colors">&larr; トップページに戻る</a>
+    </footer>
+
+    <script>
+        // 実力テスト 第2回データ（20問）
+        // 5問を記入式 (type: "fill-in") に変更
+        const testData = {
+          "questions": [
+            {
+              "questionNumber": 1,
+              "question": "法第2条第1号で定義される「電気通信」で扱われる情報として、正しい組み合わせはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "符号、音響、影像", "isCorrect": true },
+                { "text": "音声、映像、データ", "isCorrect": false },
+                { "text": "符号、音声、影像", "isCorrect": false },
+                { "text": "電波、光、信号", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 2,
+              "question": "次の文章の[ ]に当てはまる語句の組み合わせとして、正しいものはどれか。\n「電気通信とは、...符号、音響又は影像を[ ア ]、[ イ ]、又は[ ウ ]ことをいう。」",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "ア：送り、イ：伝え、ウ：受ける", "isCorrect": true },
+                { "text": "ア：送り、イ：受け、ウ：記録する", "isCorrect": false },
+                { "text": "ア：伝え、イ：受け、ウ：見る", "isCorrect": false },
+                { "text": "ア：送り、イ：伝え、ウ：聞く", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 3,
+              "question": "資料1ページの問題文「電気通信とは、...音声を伝えることをいう」という記述が誤りである理由として、最も適切なものはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "「音声」だけでなく「符号、影像」も含むため。また、「伝える」だけでなく「送り、受ける」も含むため。", "isCorrect": true },
+                { "text": "「音声」は含むが、「伝える」ではなく「送る」ことだけを指すため。", "isCorrect": false },
+                { "text": "「音声」ではなく「音響」という用語が正しいため。", "isCorrect": false },
+                { "text": "「有線」の方法が定義から抜け落ちているため。", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 4,
+              "question": "「電気通信設備」は、有線設備と[ ア ]設備の両方を含む広い概念である。[ ア ]に当てはまる語句を記入しなさい。",
+              "type": "fill-in",
+              "fillInKeywords": ["無線", "無線通信"]
+            },
+            {
+              "questionNumber": 5,
+              "question": "「電気通信役務」の説明として、最も適切なものはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "通信サービス（例：インターネット接続サービスや電話サービス）そのもの。", "isCorrect": true },
+                { "text": "通信サービスを提供する会社（例：NTTや携帯キャリア）。", "isCorrect": false },
+                { "text": "通信サービスを提供するためのハードウェア（例：光ファイバー）。", "isCorrect": false },
+                { "text": "通信サービスを提供するビジネス。", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 6,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「...その他電気通信設備を他人の通信の用に[ ア ]することをいう。」",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "供する", "isCorrect": true },
+                { "text": "媒介する", "isCorrect": false },
+                { "text": "提供する", "isCorrect": false },
+                { "text": "許可する", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 7,
+              "question": "「電気通信事業」の説明として、最も適切なものはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "通信サービス（電気通信役務）を、他人の需要に応じて（ビジネスとして）提供すること。", "isCorrect": true },
+                { "text": "通信サービスを提供するためのハードウェア（電気通信設備）を製造・販売すること。", "isCorrect": false },
+                { "text": "通信サービス（電気通信役務）そのもの。", "isCorrect": false },
+                { "text": "通信サービスを提供する会社。", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 8,
+              "question": "「電気通信事業者」を定義する条文（第2条第5号）では、事業開始の手続きとして「登録」（第9条）と「[ ア ]」（第16条）が挙げられている。[ ア ]に当てはまる語句を記入しなさい。",
+              "type": "fill-in",
+              "fillInKeywords": ["届出"]
+            },
+            {
+              "questionNumber": 9,
+              "question": "電気通信事業法 第3条によって禁止されている行為は何か。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "検閲", "isCorrect": true },
+                { "text": "秘密の侵害", "isCorrect": false },
+                { "text": "不当な差別的取扱い", "isCorrect": false },
+                { "text": "無登録での事業", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 10,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「通信内容をチェックして、国や会社に都合の悪い部分を削除したりする行為を[ ア ]といい、法第3条で禁止されている。」",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "盗聴", "isCorrect": false },
+                { "text": "検閲", "isCorrect": true },
+                { "text": "差別", "isCorrect": false },
+                { "text": "輻輳", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 11,
+              "question": "電気通信事業法 第4条によって保護されているものは何か。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "通信の秘密", "isCorrect": true },
+                { "text": "利用の公平", "isCorrect": false },
+                { "text": "重要通信の確保", "isCorrect": false },
+                { "text": "電気通信設備の安全", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 12,
+              "question": "法第4条第2項によれば、電気通信事業に従事する者は、在職中だけでなく、その職を[ ア ]後においても、通信の秘密を守らなければならない。[ ア ]に当てはまる語句を記入しなさい。",
+              "type": "fill-in",
+              "fillInKeywords": ["退いた", "退い"]
+            },
+            {
+              "questionNumber": 13,
+              "question": "電気通信事業法 第6条によって禁止されている「不当な差別的取扱い」の例として、資料の説明に最も近いものはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "通信内容をこっそり見ること。", "isCorrect": false },
+                { "text": "通信内容をチェックして削除すること。", "isCorrect": false },
+                { "text": "正当な理由なく、特定の人だけ高い料金を請求すること。", "isCorrect": true },
+                { "text": "災害時に警察からの通信を優先すること。", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 14,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「正当な理由なく特定の利用者を不公平に扱うことを、不当な[ ア ]的取扱いという。」",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "差別", "isCorrect": true },
+                { "text": "優先", "isCorrect": false },
+                { "text": "秘密", "isCorrect": false },
+                { "text": "検閲", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 15,
+              "question": "電気通信事業法の管轄大臣として、正しいものはどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "総務大臣", "isCorrect": true },
+                { "text": "経済産業大臣", "isCorrect": false },
+                { "text": "国土交通大臣", "isCorrect": false },
+                { "text": "デジタル大臣", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 16,
+              "question": "電気通信事業の登録・届出の相手方は、[ ア ]大臣である。[ ア ]に当てはまる語句を記入しなさい。",
+              "type": "fill-in",
+              "fillInKeywords": ["総務", "総務大臣"]
+            },
+            {
+              "questionNumber": 17,
+              "question": "法第8条（重要通信の確保）に基づき、電気通信事業者が通信を優先的に取り扱わなければならないのは、どのような通信か。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "天災等の非常事態における、災害の予防・救援や秩序の維持のための通信", "isCorrect": true },
+                { "text": "平常時における、企業の経済活動のための通信", "isCorrect": false },
+                { "text": "天災等の非常事態における、すべての通信", "isCorrect": false },
+                { "text": "平常時における、政府機関からの通信", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 18,
+              "question": "次の文章の[ ]に当てはまる最も適切な語句はどれか。\n「『重要通信の確保』(第8条)は、天災、事変その他の[ ア ]が発生し、又は発生するおそれがあるときに適用される。」",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "輻輳", "isCorrect": false },
+                { "text": "非常事態", "isCorrect": true },
+                { "text": "通信障害", "isCorrect": false },
+                { "text": "検閲", "isCorrect": false }
+              ]
+            },
+            {
+              "questionNumber": 19,
+              "question": "法第8条で定める優先されるべき通信に該当しないものは、次のうちどれか。",
+              "type": "multiple-choice",
+              "answerOptions": [
+                { "text": "災害の予防若しくは救援のための通信", "isCorrect": false },
+                { "text": "交通、通信若しくは電力の供給の確保のための通信", "isCorrect": false },
+                { "text": "秩序の維持のために必要な通信", "isCorrect": false },
+                { "text": "企業の機密情報の保全のための通信", "isCorrect": true }
+              ]
+            },
+            {
+              "questionNumber": 20,
+              "question": "重要通信として挙げられるインフラ確保には、「[ ア ]、通信若しくは電力の供給の確保」がある。[ ア ]に当てはまる語句を記入しなさい。",
+              "type": "fill-in",
+              "fillInKeywords": ["交通"]
+            }
+          ]
+        };
+
+        // 採点ロジックは test1.html と共通
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('test-container');
+            const gradeButton = document.getElementById('grade-button');
+            const scoreContainer = document.getElementById('score-container');
+            const scoreText = document.getElementById('score-text');
+            
+            if (!container || !gradeButton) return;
+
+            const questions = testData.questions;
+
+            // 問題の描画
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-lg shadow-md border-2 border-transparent';
+                card.id = `question-card-${index}`;
+                
+                const questionText = document.createElement('p');
+                questionText.className = 'text-lg font-semibold text-gray-800 mb-4';
+                questionText.innerHTML = `<strong>問 ${index + 1}:</strong> ${q.question.replace(/\n/g, '<br>')}`;
+                card.appendChild(questionText);
+
+                if (q.type === 'multiple-choice') {
+                    // 4択問題
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'space-y-2 mb-4';
+                    q.answerOptions.forEach((opt, optIndex) => {
+                        const label = document.createElement('label');
+                        label.className = 'block p-3 rounded-md border border-gray-200 cursor-pointer hover:bg-gray-50';
+                        
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = `question-${index}`;
+                        input.value = opt.text;
+                        input.className = 'mr-3';
+                        
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(opt.text));
+                        optionsList.appendChild(label);
+                    });
+                    card.appendChild(optionsList);
+
+                } else if (q.type === 'fill-in') {
+                    // 記入式問題
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.name = `question-${index}`;
+                    input.className = 'w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent';
+                    input.placeholder = '解答を記入してください';
+                    card.appendChild(input);
+                }
+
+                // 正解表示エリア
+                const correctAnswerDisplay = document.createElement('div');
+                correctAnswerDisplay.id = `answer-display-${index}`;
+                correctAnswerDisplay.className = 'correct-answer-display';
+                card.appendChild(correctAnswerDisplay);
+
+                container.appendChild(card);
+            });
+
+            // 採点ボタンのロジック
+            gradeButton.addEventListener('click', () => {
+                let score = 0;
+                
+                questions.forEach((q, index) => {
+                    const card = document.getElementById(`question-card-${index}`);
+                    const answerDisplay = document.getElementById(`answer-display-${index}`);
+                    let isCorrect = false;
+                    let correctAnswerText = '';
+
+                    if (q.type === 'multiple-choice') {
+                        // 4択問題の採点
+                        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+                        const correctAnswer = q.answerOptions.find(opt => opt.isCorrect).text;
+                        correctAnswerText = `正解: ${correctAnswer}`;
+
+                        if (selected && selected.value === correctAnswer) {
+                            isCorrect = true;
+                        }
+
+                    } else if (q.type === 'fill-in') {
+                        // 記入式問題の採点
+                        const input = document.querySelector(`input[name="question-${index}"]`);
+                        const userAnswer = input.value.trim();
+                        correctAnswerText = `正解キーワード: ${q.fillInKeywords.join('、 ')}`;
+                        
+                        if (userAnswer) {
+                            // キーワードのいずれかを含んでいれば正解
+                            isCorrect = q.fillInKeywords.some(keyword => userAnswer.includes(keyword));
+                        }
+                    }
+
+                    // 結果の表示
+                    if (isCorrect) {
+                        score++;
+                        card.classList.remove('result-incorrect');
+                        card.classList.add('result-correct');
+                    } else {
+                        card.classList.remove('result-correct');
+                        card.classList.add('result-incorrect');
+                    }
+                    
+                    answerDisplay.textContent = correctAnswerText;
+                    answerDisplay.style.display = 'block';
+                });
+
+                // スコアの表示
+                scoreText.textContent = `あなたのスコア: ${score} / ${questions.length} 点`;
+                scoreContainer.classList.remove('hidden');
+                
+                // ページトップのスコア表示位置へスクロール
+                scoreContainer.scrollIntoView({ behavior: 'smooth' });
+                
+                // ボタンを無効化
+                gradeButton.disabled = true;
+                gradeButton.textContent = '採点済み';
+                gradeButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+                gradeButton.classList.remove('bg-purple-600', 'hover:bg-purple-700');
+            });
+        });
+    </script>
+</body>
+</html>
